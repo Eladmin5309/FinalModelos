@@ -16,7 +16,7 @@ public class GeneradorReporte implements Visitor {
     public void visitar(Taxi taxi) {
         agregarLinea(String.format("Taxi %s: %.1f km", taxi.getPlaca(), taxi.getKilometros()));
     }
-
+    
     @Override
     public void visitar(Metro metro) {
         agregarLinea(String.format("Metro %s: %d pasajeros, %.1f km", metro.getLinea(), metro.getPasajeros(), metro.getKilometros()));

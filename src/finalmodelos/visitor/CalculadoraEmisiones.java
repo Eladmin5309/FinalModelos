@@ -6,29 +6,29 @@ package finalmodelos.visitor;
  */
 public class CalculadoraEmisiones implements Visitor {
 
-    private static final double FACTOR_BUS = 1.30;     // diésel
-    private static final double FACTOR_TAXI = 0.19;    // gasolina
-    private static final double FACTOR_METRO = 0.04;   // eléctrico
+    private static final double factorbus = 1.30;     // diésel
+    private static final double factortaxi = 0.19;    // gasolina
+    private static final double factormetro = 0.04;   // eléctrico
 
     private double totalKgCO2;
 
     @Override
     public void visitar(Bus bus) {
-        totalKgCO2 += bus.getKilometros() * FACTOR_BUS;
+        totalKgCO2 += bus.getKilometros() * factorbus;
     }
 
     @Override
     public void visitar(Taxi taxi) {
-        totalKgCO2 += taxi.getKilometros() * FACTOR_TAXI;
+        totalKgCO2 += taxi.getKilometros() * factortaxi;
     }
 
     @Override
     public void visitar(Metro metro) {
-        totalKgCO2 += metro.getKilometros() * FACTOR_METRO;
+        totalKgCO2 += metro.getKilometros() * factormetro;
     }
 
     public double getTotalKgCO2() {
         return totalKgCO2;
     }
 }
-	
+		

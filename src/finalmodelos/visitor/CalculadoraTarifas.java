@@ -6,30 +6,31 @@ package finalmodelos.visitor;
  */
 public class CalculadoraTarifas implements Visitor {
 
-    private static final double TARIFA_BUS = 2_950;
-    private static final double BANDERAZO_TAXI = 4_900;
-    private static final double VALOR_KM_TAXI = 1_200;
-    private static final double TARIFA_METRO = 3_550;
+    private static final double tarifa_bus = 2_950;
+    private static final double banderazo_taxi = 4_900;
+    private static final double valorkm_taxi = 1_200;
+    private static final double tarifa_metro = 3_550;
 
     private double totalRecaudado;
 
     @Override
     public void visitar(Bus bus) {
-        totalRecaudado += bus.getPasajeros() * TARIFA_BUS;
+        totalRecaudado += bus.getPasajeros() * tarifa_bus;
     }
 
     @Override
     public void visitar(Taxi taxi) {
-        totalRecaudado += BANDERAZO_TAXI + taxi.getKilometros() * VALOR_KM_TAXI;
+        totalRecaudado += banderazo_taxi + taxi.getKilometros() * valorkm_taxi;
     }
 
     @Override
     public void visitar(Metro metro) {
-        totalRecaudado += metro.getPasajeros() * TARIFA_METRO;
+        totalRecaudado += metro.getPasajeros() * tarifa_metro;
     }
 
     public double getTotalRecaudado() {
         return totalRecaudado;
     }
 }
+	
 	
