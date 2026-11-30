@@ -4,8 +4,6 @@
  */
 package Interpreter;
 
-@FunctionalInterface
-public interface ReglaExpresion {
-
-    boolean interpretar(ViajeContext contexto);
+public interface ExpresionTarifa {
+    double interpretar(ContextoTarifa contexto);
 }

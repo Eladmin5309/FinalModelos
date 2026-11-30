@@ -3,34 +3,79 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Interpreter;
-import salida.VistaConsola;
+
+import entrada.Entrada;
+import entrada.EntradaConsola;
 import salida.Vista;
+import salida.VistaConsola;
 
 public class ServicioTarifas {
+    private final Entrada entrada;
+    private final Vista vista;
+
+    public ServicioTarifas() {
+        this.entrada = new EntradaConsola();
+        this.vista = new VistaConsola();
+    }
+
+    private ExpresionTarifa construirArbolRegla(String opcionRegla) {
+        switch (opcionRegla) {
+            case "1":
+                // Regla Urbana Estandar: BASE(4500) + DISTANCIA(1200/km) + TIEMPO(200/min)
+                ExpresionTarifa baseUrbana = new TarifaBaseExpresion(4500.0);
+                ExpresionTarifa distUrbana = new DistanciaExpresion(1200.0);
+                ExpresionTarifa tiempoUrbano = new TiempoExpresion(200.0);
+                return new SumaTarifaExpresion(new SumaTarifaExpresion(baseUrbana, distUrbana), tiempoUrbano);
+
+            case "2":
+                // Regla Dinamica con Hora Pico/Festivo: (BASE(5500) + DISTANCIA(1400/km) + TIEMPO(250/min)) * 1.25 si aplica
+                ExpresionTarifa subtotalDinamico = new SumaTarifaExpresion(
+                        new SumaTarifaExpresion(new TarifaBaseExpresion(5500.0), new DistanciaExpresion(1400.0)),
+                        new TiempoExpresion(250.0)
+                );
+                return new RecargoHoraPicoExpresion(subtotalDinamico, 1.25);
+
+            default:
+                // Regla Aeropuerto / Intermunicipal: BASE(12000) + DISTANCIA(1800/km)
+                return new SumaTarifaExpresion(new TarifaBaseExpresion(12000.0), new DistanciaExpresion(1800.0));
+        }
+    }
 
     public void Ejecutar() {
-        Vista vista =new VistaConsola();
-        
-        // Definimos la regla: (Hora Pico AND Distancia > 10km) OR (Usuario VIP)
-        ReglaExpresion esHoraPico = new EsHoraPicoExpresion();
-        ReglaExpresion viajeLargo = new DistanciaMayorAExpresion(10.0);
-        ReglaExpresion esVip = new NivelUsuarioExpresion("VIP");
+        vista.mostrarMensaje("=== MOTOR DE REGLAS TARIFARIAS DSL (INTERPRETER) ===");
+        vista.mostrarMensaje("Seleccione formula tarifaria a interpretar:");
+        vista.mostrarMensaje("1: Regla Urbana Estandar [BASE + KM + MIN]");
+        vista.mostrarMensaje("2: Regla Dinamica con Recargo [(BASE + KM + MIN) * FACTOR_PICO]");
+        vista.mostrarMensaje("3: Regla Corredor Aeropuerto [BASE_ESPECIAL + KM]");
 
-        ReglaExpresion reglaPromocion = new OrExpresion(
-                new AndExpresion(esHoraPico, viajeLargo),
-                esVip
-        );
+        String opcionRegla = entrada.capturarDatoRango(1, 3);
+        if ("ERROR".equals(opcionRegla)) {
+            vista.mostrarMensaje("Opcion invalida. Se cancela la evaluacion.");
+            return;
+        }
 
-        // Caso 1: Usuario REGULAR, 15 km, en Hora Pico -> Cumple primera parte del OR
-        ViajeContext viaje1 = new ViajeContext(15.0, true, "REGULAR", "ECONOMICO");
-        vista.mostrarMensaje("¿Aplica promo Viaje 1?: " + reglaPromocion.interpretar(viaje1)); // true
+        vista.mostrarMensaje("Ingrese distancia del recorrido en km:");
+        double km = Double.parseDouble(entrada.capturarDato());
 
-        // Caso 2: Usuario REGULAR, 4 km, en Hora Pico -> No cumple ni distancia ni VIP
-        ViajeContext viaje2 = new ViajeContext(4.0, true, "REGULAR", "ECONOMICO");
-        vista.mostrarMensaje("¿Aplica promo Viaje 2?: " + reglaPromocion.interpretar(viaje2)); // false
+        vista.mostrarMensaje("Ingrese duracion estimada del viaje en minutos:");
+        int minutos = Integer.parseInt(entrada.capturarDato());
 
-        // Caso 3: Usuario VIP, 2 km, sin Hora Pico -> Cumple segunda parte del OR
-        ViajeContext viaje3 = new ViajeContext(2.0, false, "VIP", "PREMIUM");
-        vista.mostrarMensaje("¿Aplica promo Viaje 3?: " + reglaPromocion.interpretar(viaje3)); // true
+        vista.mostrarMensaje("¿El viaje se realiza en hora pico? (1: Si, 2: No):");
+        String opPico = entrada.capturarDatoRango(1, 2);
+        boolean esHoraPico = "1".equals(opPico);
+
+        vista.mostrarMensaje("¿El viaje se realiza en dia festivo o nocturno? (1: Si, 2: No):");
+        String opFestivo = entrada.capturarDatoRango(1, 2);
+        boolean esFestivo = "1".equals(opFestivo);
+
+        ContextoTarifa contexto = new ContextoTarifa(km, minutos, esHoraPico, esFestivo);
+        ExpresionTarifa arbolSintactico = construirArbolRegla(opcionRegla);
+
+        double tarifaCalculada = arbolSintactico.interpretar(contexto);
+
+        vista.mostrarMensaje("\n--- Resultado de Interpretacion de Regla ---");
+        vista.mostrarMensaje(String.format("Parametros: %.1f km | %d min | Hora Pico: %s | Festivo: %s",
+                km, minutos, (esHoraPico ? "Si" : "No"), (esFestivo ? "Si" : "No")));
+        vista.mostrarMensaje(String.format("Tarifa Total Interpretada: $%.2f", tarifaCalculada));
     }
 }

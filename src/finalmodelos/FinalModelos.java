@@ -12,7 +12,10 @@ import FactoryMethod.ClienteFactoryMethod;
 import Flyweight.ClienteFlyweight;
 import Interpreter.ServicioTarifas;
 import Iterator.ClienteIterator;
+import Memento.ClienteMemento;
 import Singleton.ClienteSingleton;
+import State.ClienteState;
+import TemplateMethod.ClienteTemplateMethod;
 
 /**
  *
@@ -24,7 +27,7 @@ public class FinalModelos {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        
+
     }
 
 }
