@@ -19,7 +19,7 @@ public class ClienteAbstractFactory {
         vista.mostrarMensaje("Seleccione tipo de flota (1: Electrica, 2: Gas natural):");
         String opcion = entrada.capturarDato();
 
-        vista.mostrarMensaje("Ingrese kilometros que recorrera el bus en la jornada:");
+        vista.mostrarMensaje("Ingrese kilometros que recorrera el bus:");
         double km = Double.parseDouble(entrada.capturarDato());
 
         FabricaFlota fabrica = elegirFabrica(opcion);
