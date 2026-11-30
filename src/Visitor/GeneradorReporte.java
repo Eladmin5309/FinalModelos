@@ -1,4 +1,4 @@
-package finalmodelos.visitor;
+package Visitor;
 
 /**
  * Visitante concreto: crea un reporte de texto con una línea por vehículo.

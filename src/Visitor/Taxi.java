@@ -1,4 +1,4 @@
-package finalmodelos.visitor;
+package Visitor;
 
 /**
  * Elemento concreto: taxi. Se cobra por recorrido, no por pasajero.

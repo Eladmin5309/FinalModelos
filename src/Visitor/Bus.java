@@ -1,4 +1,4 @@
-package finalmodelos.visitor;
+package Visitor;
 
 /**
  * Elemento concreto: Solo guarda sus datos;

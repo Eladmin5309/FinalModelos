@@ -1,4 +1,4 @@
-package finalmodelos.visitor;
+package Visitor;
 /**
  * Visitor: declara una operación de visita por cada tipo de vehículo.
  * Cada visitante concreto es una operación nueva sobre la flota.

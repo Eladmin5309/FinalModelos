@@ -1,4 +1,4 @@
-package finalmodelos.visitor;
+package Visitor;
 
 /**
  * Visitante concreto: estima los kilogramos de CO2 emitidos.

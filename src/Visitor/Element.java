@@ -1,4 +1,4 @@
-package finalmodelos.visitor;
+package Visitor;
 /**
  * Element: todo vehículo del sistema puede recibir a un visitante.
  */

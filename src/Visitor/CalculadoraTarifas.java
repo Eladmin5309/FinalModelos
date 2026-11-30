@@ -1,4 +1,4 @@
-package finalmodelos.visitor;
+package Visitor;
 
 /**
  * Visitante concreto: calcula el dinero recaudado por cada vehículo.

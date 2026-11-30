@@ -1,4 +1,4 @@
-package finalmodelos.visitor;
+package Visitor;
 
 /**
  * Elemento concreto: tren del metro, identificado por su línea.
