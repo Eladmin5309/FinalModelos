@@ -1,0 +1,17 @@
+package salida;
+
+import java.util.List;
+
+public class VistaConsola implements Vista {
+    @Override
+    public void mostrarMensaje(String mensaje) {
+        System.out.println(mensaje);
+    }
+
+    public void mostrarLista(List lista) {
+        System.out.println("Listado de objetos:");
+        for (Object objeto : lista) {
+            System.out.println(objeto);
+        }
+    }
+}
