@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package finalmodelos;
-
 import Bridge.ClienteBridge;
 import Builder.ClienteBuilder;
 import ChainOfResponsibility.ClienteChainOfResponsibility;
@@ -16,6 +15,7 @@ import Memento.ClienteMemento;
 import Singleton.ClienteSingleton;
 import State.ClienteState;
 import TemplateMethod.ClienteTemplateMethod;
+
 
 /**
  *
