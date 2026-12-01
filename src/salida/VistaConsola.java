@@ -17,7 +17,7 @@ public class VistaConsola implements Vista{
         System.out.println(mensaje);
     }
     
-    public void mostrarLista(List<String> lista){
+    public void mostrarLista(List lista){
         System.out.println("Listado de objetos:");
         for(Object objeto : lista){
             System.out.println(objeto);

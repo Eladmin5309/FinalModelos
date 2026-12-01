@@ -27,20 +27,5 @@ public class EntradaConsola implements Entrada {
         return sc.next();
     }
 
-    @Override
-    public String capturarDatoRango(int a, int b) {
-        int opcion;
-        try {
-            do {
-                opcion = sc.nextInt();
-                if (opcion < a || opcion > b) {
-                    vista.mostrarMensaje("Ese número está fuera del rango permitido."
-                            + "Lea nuevamente el rango de opciones.");
-                }
-            } while (opcion < a || opcion > b);
-        } catch (InputMismatchException e) {
-            return "ERROR";
-        }
-        return String.valueOf(opcion);
-    }
+
 }

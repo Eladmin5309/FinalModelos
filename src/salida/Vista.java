@@ -13,5 +13,5 @@ import java.util.List;
 public interface Vista {
     public void mostrarMensaje(String mensaje);
 
-    public void mostrarLista(List<String> obtenerHistorial);
+    public void mostrarLista(List lista);
 }
